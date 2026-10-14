@@ -1,0 +1,11 @@
+CQ Toolkit for MicroStation
+Copyright (c) Dichill T. All rights reserved.
+
+This software is proprietary. It is provided in binary form only, for use by Caltrans District 7.
+No license is granted to copy, modify, distribute, sublicense, decompile, disassemble or reverse
+engineer the software, except where such restriction is prohibited by applicable law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE
+SOFTWARE.
