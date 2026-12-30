@@ -2,22 +2,68 @@
 
 Linked Excel tables and Word documents for MicroStation, made for Caltrans District 7 (Civil and Electrical Department).
 
+## What is CQ Toolkit?
+
+CQ Toolkit is an add-in for **MicroStation 2023** that places Excel ranges and Word documents into a DGN and keeps them
+in sync with their source files. It replaces the BEST For Caltrans VBA macro with a faster, native tool.
+
+- **Excel tables that look like Excel.** Column widths, row heights, merged cells, wrapping, borders, fills, colors and
+  rotated text are reproduced from the workbook, drawn as ordinary MicroStation lines, fills and text grouped in one cell.
+- **Word documents.** Paragraphs, lists and tables from a `.docx` are placed the same way.
+- **Linked, not pasted.** Each placed table remembers its source file, sheet and range. When the workbook is saved
+  (or the DGN is opened), changed tables are redrawn in place; unchanged ones are left alone.
+- **Caltrans standards.** Optional: level `df_QTY-TABLE`, title in `BOLD` at 12 × 12, table text in `CTFONT1`,
+  header row / sheet No. / TOTAL row at 8.75 with weight 2, and border weights that follow Excel (thin, medium, thick).
+  Every value can be changed in **Settings → CAD Standards**.
+- **Split tall tables** into side-by-side columns with the header rows repeated.
+- **Pick ranges in Excel.** Select the range in a running Excel window instead of typing it.
+- **Linked Content** lists every link in the DGN with its status, and lets you sync, relink or open the source.
+
+Everything is in the **CQ Toolkit** ribbon tab: Table Importer, Sync Tables, Linked Content, Dimension Maps
+(text sizes, row heights, column widths), Settings and About.
+
+### How it works
+
+1. The add-in reads `.xlsx` and `.docx` files directly (Excel and Word do not need to be open).
+2. It computes the layout exactly as Excel or Word would show it, then draws it in MicroStation at your text scale.
+3. The link (source path, sheet, range, a fingerprint of the content, and the placement settings) is stored on the
+   placed element inside the DGN, so synchronization works for anyone who opens the file and can reach the source.
+
+### Offline and private
+
+- **No internet connections.** Since version 1.0.6, neither the add-in nor the setup contacts the internet:
+  no update checks, telemetry, analytics, licensing or accounts.
+- It only reads the files you link (local or on a network drive) and, when you use the range picker, talks to Excel
+  on your own PC.
+- It installs for your Windows user only: no administrator rights, nothing written to MicroStation's program folder.
+- Files: the toolkit in `%LOCALAPPDATA%\CQToolkit`, settings in `%APPDATA%\BEST For Caltrans`, and one include line
+  in each MicroStation `Personal.ucf`.
+
 ## Download
 
 **[Download CQToolkitSetup.exe](https://github.com/Dichill/cq-toolkit/releases/latest/download/CQToolkitSetup.exe)**
 
-Run it and click **Install**. No administrator rights are needed.
+Close MicroStation, run it, and click **Install**. No administrator rights are needed.
 
-CQ Toolkit works fully offline: neither the add-in nor the setup connects to the internet (since version 1.0.6).
-To update, download the newer `CQToolkitSetup.exe` from this page, close MicroStation, and run it.
+### Updating
+
+CQ Toolkit does not update itself. When a new version is published, update it either way:
+
+- **With the setup (recommended):** download the newest
+  [CQToolkitSetup.exe](https://github.com/Dichill/cq-toolkit/releases/latest/download/CQToolkitSetup.exe),
+  close MicroStation, run it, and click **Update**. Your settings are kept.
+- **Manually:** download `CQToolkit-<version>.zip` from the [latest release](https://github.com/Dichill/cq-toolkit/releases/latest)
+  and follow [Updating by hand](#updating-by-hand) below.
 
 Release notes for every version are on the [Releases](https://github.com/Dichill/cq-toolkit/releases) page.
+To remove CQ Toolkit, use **Windows Settings → Apps → CQ Toolkit for MicroStation → Uninstall**, or see
+[Removing by hand](#removing-by-hand).
 
 ## Manual installation (if the setup fails)
 
 These steps put the files exactly where the setup does, so a later `CQToolkitSetup.exe` can update or remove them.
 No administrator rights are needed. In the steps below, replace `<you>` with your Windows user name
-(the folder name under `C:\Users\`) and `<version>` with the version you download, for example `1.0.5`.
+(the folder name under `C:\Users\`) and `<version>` with the version you download, for example `1.0.6`.
 
 ### Before you start
 
