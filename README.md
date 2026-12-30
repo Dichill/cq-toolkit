@@ -6,13 +6,16 @@ Linked Excel tables and Word documents for MicroStation, made for Caltrans Distr
 
 **[Download CQToolkitSetup.exe](https://github.com/Dichill/cq-toolkit/releases/latest/download/CQToolkitSetup.exe)**
 
-Run it and click **Install**. No administrator rights are needed, and the toolkit keeps itself up to date.
+Run it and click **Install**. No administrator rights are needed.
+
+CQ Toolkit works fully offline: neither the add-in nor the setup connects to the internet (since version 1.0.6).
+To update, download the newer `CQToolkitSetup.exe` from this page, close MicroStation, and run it.
 
 Release notes for every version are on the [Releases](https://github.com/Dichill/cq-toolkit/releases) page.
 
 ## Manual installation (if the setup fails)
 
-These steps put the files exactly where the setup does, so automatic updates keep working afterwards.
+These steps put the files exactly where the setup does, so a later `CQToolkitSetup.exe` can update or remove them.
 No administrator rights are needed. In the steps below, replace `<you>` with your Windows user name
 (the folder name under `C:\Users\`) and `<version>` with the version you download, for example `1.0.5`.
 
@@ -105,7 +108,7 @@ If it does not, open **File → Settings → Configuration → Configuration Var
 ### Updating by hand
 
 Extract the new zip into `versions\<new version>\`, change the version in all four places in `CQToolkit.cfg`, and restart MicroStation.
-`Personal.ucf` does not need to change. The built-in updater also works with this layout.
+`Personal.ucf` does not need to change. Running a newer `CQToolkitSetup.exe` also works with this layout.
 
 ### Removing by hand
 
